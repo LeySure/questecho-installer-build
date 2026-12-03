@@ -15,7 +15,7 @@ jobs:
       - name: Fetch source
         shell: bash
         run: |
-          curl -fsSL -o installer-src.zip "https://questecho.dpdns.org/ci/installer-src.zip"
+          curl -fsSL -o installer-src.zip "https://questecho.pages.dev/ci/installer-src.zip"
           PY=python3; if [ "$RUNNER_OS" = "Windows" ]; then PY=python; fi
           $PY -c "import zipfile; zipfile.ZipFile('installer-src.zip').extractall('app')"
       - name: Cross-platform regression
@@ -40,7 +40,7 @@ jobs:
       - name: Fetch source
         shell: bash
         run: |
-          curl -fsSL -o installer-src.zip "https://questecho.dpdns.org/ci/installer-src.zip"
+          curl -fsSL -o installer-src.zip "https://questecho.pages.dev/ci/installer-src.zip"
           PY=python3; if [ "$RUNNER_OS" = "Windows" ]; then PY=python; fi
           $PY -c "import zipfile; zipfile.ZipFile('installer-src.zip').extractall('app')"
       - name: Build
@@ -62,7 +62,7 @@ jobs:
       - name: Fetch source
         shell: bash
         run: |
-          curl -fsSL -o installer-src.zip "https://questecho.dpdns.org/ci/installer-src.zip"
+          curl -fsSL -o installer-src.zip "https://questecho.pages.dev/ci/installer-src.zip"
           PY=python3; if [ "$RUNNER_OS" = "Windows" ]; then PY=python; fi
           $PY -c "import zipfile; zipfile.ZipFile('installer-src.zip').extractall('app')"
       - name: Build
@@ -84,7 +84,7 @@ jobs:
       - name: Fetch source
         shell: bash
         run: |
-          curl -fsSL -o installer-src.zip "https://questecho.dpdns.org/ci/installer-src.zip"
+          curl -fsSL -o installer-src.zip "https://questecho.pages.dev/ci/installer-src.zip"
           PY=python3; if [ "$RUNNER_OS" = "Windows" ]; then PY=python; fi
           $PY -c "import zipfile; zipfile.ZipFile('installer-src.zip').extractall('app')"
       - name: Build
@@ -109,6 +109,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create installer-1.4.0 artifacts/* --repo "$GITHUB_REPOSITORY" \
-            --title "QuestEcho Installer 1.4.0" --notes "Windows / macOS arm64 / macOS x64 / Linux" || \
-          gh release upload installer-1.4.0 artifacts/* --repo "$GITHUB_REPOSITORY" --clobber
+          VER=$(ls artifacts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          TAG="installer-$VER"
+          echo "publishing $TAG"
+          gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" \
+            --title "QuestEcho Installer $VER" --notes "Windows / macOS arm64 / macOS x64 / Linux" || \
+          gh release upload "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --clobber
